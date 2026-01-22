@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "178401198730",
+    "project_id": "techmanthan-254fd",
+    "storage_bucket": "techmanthan-254fd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:178401198730:android:2a1aacf17a994eb0b86373",
+        "android_client_info": {
+          "package_name": "com.example.techmanthan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYwzxAszLEmv27xo8BRDAObtoOJKCF-54"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- This is the core color palette for your app's theme. -->
+    <!-- You can customize these hex codes to match your college's brand if you wish. -->
+    <color name="md_theme_primary">#006496</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#CDE5FF</color>
+    <color name="md_theme_onPrimaryContainer">#001E31</color>
+    <color name="md_theme_secondary">#50606F</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">#D3E5F6</color>
+    <color name="md_theme_onSecondaryContainer">#0C1D2A</color>
+    <color name="md_theme_tertiary">#65587B</color>
+    <color name="md_theme_onTertiary">#FFFFFF</color>
+    <color name="md_theme_tertiaryContainer">#EADDFF</color>
+    <color name="md_theme_onTertiaryContainer">#211634</color>
+    <color name="md_theme_error">#BA1A1A</color>
+    <color name="md_theme_onError">#FFFFFF</color>
+    <color name="md_theme_errorContainer">#FFDAD6</color>
+    <color name="md_theme_onErrorContainer">#410002</color>
+    <color name="md_theme_background">#F8F9FF</color>
+    <color name="md_theme_onBackground">#191C1F</color>
+    <color name="md_theme_surface">#F8F9FF</color>
+    <color name="md_theme_onSurface">#191C1F</color>
+    <color name="md_theme_surfaceVariant">#DEE3EB</color>
+    <color name="md_theme_onSurfaceVariant">#42474E</color>
+    <color name="md_theme_outline">#72787E</color>
+    <color name="md_theme_shadow">#000000</color>
+    <color name="md_theme_inverseSurface">#2E3134</color>
+    <color name="md_theme_inverseOnSurface">#F0F1F5</color>
+    <color name="md_theme_inversePrimary">#95CCFF</color>
+</resources>
+
