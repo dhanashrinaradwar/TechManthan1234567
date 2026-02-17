@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/gradientbg"
+    android:padding="16dp">
+
+    <Button
+        android:id="@+id/btnAddVideo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add New Video URL"
+        android:backgroundTint="#E91E63"
+        android:textColor="@color/white" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewAdminVideo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/btnAddVideo"
+        android:layout_marginTop="10dp" />
+
+</RelativeLayout>

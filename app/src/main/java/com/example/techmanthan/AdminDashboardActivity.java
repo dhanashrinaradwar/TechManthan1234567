@@ -1,24 +1,57 @@
 package com.example.techmanthan;
 
+import android.content.Intent;
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
+import android.widget.Button;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import com.google.android.material.button.MaterialButton;
 
 public class AdminDashboardActivity extends AppCompatActivity {
+
+    private Button addEventButton, viewEventsButton, btnManageGallery, adminLogoutButton;
+    private MaterialButton btnviewStudents; // MaterialButton sahi hai
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_admin_dashboard);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        // 1. Saare IDs ko connect karein (Yahan miss ho raha tha)
+        addEventButton = findViewById(R.id.addEventButton);
+        viewEventsButton = findViewById(R.id.viewEventsButton);
+        btnManageGallery = findViewById(R.id.btnManageGallery);
+        adminLogoutButton = findViewById(R.id.adminLogoutButton);
+        btnviewStudents = findViewById(R.id.btnviewStudents); // ✅ YE LINE ZAROORI HAI
+
+        // 2. Add Event Button Logic
+        addEventButton.setOnClickListener(v -> {
+            startActivity(new Intent(AdminDashboardActivity.this, AddEventActivity.class));
         });
+
+        // 3. View All Events Logic
+        viewEventsButton.setOnClickListener(v -> {
+            startActivity(new Intent(AdminDashboardActivity.this, AdminViewEventsActivity.class));
+        });
+
+        // 4. Manage Gallery Logic
+        btnManageGallery.setOnClickListener(v -> {
+            startActivity(new Intent(AdminDashboardActivity.this, ManageGalleryActivity.class));
+        });
+
+        // 5. Logout Logic
+        adminLogoutButton.setOnClickListener(v -> {
+            Toast.makeText(this, "Logged Out", Toast.LENGTH_SHORT).show();
+            finish();
+        });
+
+        // 6. View Registered Students Logic
+        if (btnviewStudents != null) {
+            btnviewStudents.setOnClickListener(v -> {
+                // Check karein ki aapki activity ka naam "ViewStudentsActivity" hai ya "viewStudentsActivity"
+                startActivity(new Intent(AdminDashboardActivity.this,
+                        viewStudentsActivity.class));
+            });
+        }
     }
 }

@@ -2,6 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -11,67 +18,52 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.JSPEvents"
+        android:usesCleartextTraffic="true"
         tools:targetApi="31">
-        <activity
-            android:name=".AdminDashboardActivity"
-            android:exported="false" />
-        <activity
-            android:name=".MainActivity"
-            android:exported="false" />
-        <activity
-            android:name=".RoleSelectionActivity"
-            android:exported="false" />
-        <activity
-            android:name=".RegisterActivity"
-            android:exported="false" />
-        <activity
-            android:name=".AddEvent"
-            android:exported="false" />
-        <activity
-            android:name=".Qrcode"
-            android:exported="false" />
-        <activity
-            android:name=".MyBookings"
-            android:exported="false" />
-        <activity
-            android:name=".CodingCompetition"
-            android:exported="false" />
-        <activity
-            android:name=".MechBranch"
-            android:exported="false" />
-        <activity
-            android:name=".ComputerBranch"
-            android:exported="false" />
-        <activity
-            android:name=".Events"
-            android:exported="false" />
-        <activity
-            android:name=".Profile"
-            android:exported="false" />
-        <activity
-            android:name=".OtpVerification"
-            android:exported="false" />
-        <activity
-            android:name=".PhoneLogin"
-            android:exported="false" />
-        <activity
-            android:name=".Home"
-            android:exported="false" />
-        <activity
-            android:name=".signinScreen"
-            android:exported="false" />
-        <activity
-            android:name=".LoginScreen"
-            android:exported="false" />
+
         <activity
             android:name=".SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".AdminDashboardActivity" android:exported="false" />
+        <activity android:name=".AdminGalleryActivity" android:exported="false" />
+        <activity android:name=".AdminVideoActivity" android:exported="false" />
+        <activity android:name=".UploadActivity" android:exported="false" />
+        <activity android:name=".AddEventActivity" android:exported="false" />
+        <activity android:name=".signupActivity" android:exported="false" />
+        <activity android:name=".AdminViewEventsActivity" android:exported="false" />
+        <activity android:name=".ViewRegistrationsActivity" android:exported="false" />
+        <activity android:name=".ManageGalleryActivity" android:exported="false" />
+        <activity android:name=".viewStudentsActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".RoleSelectionActivity" android:exported="true" />
+        <activity android:name=".EventsActivity" android:exported="false" />
+        <activity android:name=".GalleractivityActivity" android:exported="false" />
+        <activity android:name=".ReceiptActivity" android:exported="false" />
+        <activity android:name=".BranchEventsActivity" android:exported="false" />
+        <activity android:name=".EventDetails" android:exported="false" />
+        <activity android:name=".RegistrationActivity" android:exported="false" />
+        <activity android:name=".Profile" android:exported="false" />
+        <activity android:name=".MyBookings" android:exported="false" />
+        <activity android:name=".Qrcode" android:exported="false" />
+        <activity android:name=".Home" android:exported="false" />
+        <activity android:name=".FullscreenImageActivity" android:exported="false" />
+
+        <activity android:name=".ComputerBranch" android:exported="false" />
+        <activity android:name=".MechBranch" android:exported="false" />
+        <activity android:name=".CodingCompetition" android:exported="false" />
+
+        <activity android:name=".LoginScreen" android:exported="false" />
+        <activity android:name=".signinScreen" android:exported="false" />
+        <activity android:name=".PhoneLogin" android:exported="false" />
+        <activity android:name=".OtpVerification" android:exported="false" />
+        <activity android:name=".ContactUsActivity" android:exported="false" />
+
     </application>
 
 </manifest>

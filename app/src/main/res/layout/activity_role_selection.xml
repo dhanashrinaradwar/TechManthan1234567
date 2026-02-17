@@ -5,40 +5,45 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/gradientbg"
-    android:gravity="center"
+    android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:padding="20dp"
     tools:context=".RoleSelectionActivity">
 
+
+
+
     <ImageView
-        android:layout_width="350dp"
-        android:layout_height="300dp"
-        android:layout_marginBottom="16dp"
-        android:layout_marginTop="-300dp"
-        android:src="@drawable/jspe"
-        app:tint="?attr/colorPrimary" />
+        android:id="@+id/roleLogo"
+        android:layout_width="280dp"
+        android:layout_height="220dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="24dp"
+        android:src="@drawable/jsp_logo"
+        android:scaleType="fitCenter" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Welcome to JSP Events"
-        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+        android:textSize="24sp"
+        android:textColor="#0F3D2E"
         android:textStyle="bold" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="32dp"
+        android:layout_marginBottom="40dp"
         android:text="Choose your role to continue..."
         android:textAppearance="?attr/textAppearanceBodyMedium"
-        android:textColor="?attr/colorOnSurfaceVariant" />
+        android:textColor="#555555" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:gravity="center">
 
-        <!-- Student Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/studentCard"
             android:layout_width="0dp"
@@ -48,20 +53,19 @@
             android:clickable="true"
             android:focusable="true"
             app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            android:background="@drawable/custom_et">
+            app:cardElevation="6dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="20dp">
 
                 <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:layout_marginBottom="8dp"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_marginBottom="12dp"
                     android:src="@android:drawable/ic_menu_myplaces"
                     app:tint="?attr/colorPrimary" />
 
@@ -74,7 +78,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Co-ordinator/Admin Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/coordinatorCard"
             android:layout_width="0dp"
@@ -84,20 +87,19 @@
             android:clickable="true"
             android:focusable="true"
             app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            android:background="@drawable/custom_et">
+            app:cardElevation="6dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="20dp">
 
                 <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:layout_marginBottom="8dp"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_marginBottom="12dp"
                     android:src="@android:drawable/ic_menu_manage"
                     app:tint="?attr/colorPrimary" />
 

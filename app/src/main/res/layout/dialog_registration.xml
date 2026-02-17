@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Registration Form"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="10dp"/>
+
+    <EditText android:id="@+id/regName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Full Name" />
+    <EditText android:id="@+id/regRoll" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Roll Number" />
+    <EditText android:id="@+id/regClass" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Class (e.g. TY-CSE)" />
+    <EditText android:id="@+id/regDept" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Department" />
+
+    <Button
+        android:id="@+id/btnPayAndSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="PROCEED TO PAYMENT"
+        android:layout_marginTop="10dp"/>
+</LinearLayout>

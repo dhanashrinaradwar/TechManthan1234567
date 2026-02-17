@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Event Registration"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#0F3D2E"
+            android:gravity="center"
+            android:layout_marginBottom="30dp"/>
+
+        <Button
+            android:id="@+id/btnPayNow"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Step 1: Pay via UPI Apps"
+            android:backgroundTint="#0F3D2E"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"/>
+
+        <LinearLayout
+            android:id="@+id/layoutVerification"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:layout_marginTop="30dp"
+            android:padding="15dp"
+            android:background="@android:color/white">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Step 2: Enter Transaction Details"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#E91E63"/>
+
+            <EditText
+                android:id="@+id/etUTR"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="12-digit UTR Number"
+                android:inputType="number"
+                android:maxLength="12"
+                android:layout_marginTop="15dp"
+                android:padding="12dp"/>
+
+            <Button
+                android:id="@+id/btnVerifyAndSubmit"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="Verify &amp; Get Ticket"
+                android:layout_marginTop="20dp"
+                android:backgroundTint="#4CAF50"
+                android:textColor="#FFFFFF"/>
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/loadingBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:layout_marginTop="20dp"/>
+    </LinearLayout>
+</ScrollView>

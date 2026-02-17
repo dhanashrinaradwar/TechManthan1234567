@@ -1,41 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="wrap_content"
+    android:layout_width="150dp"
     android:layout_height="wrap_content"
-    android:layout_margin="4dp"
-    app:cardBackgroundColor="@color/md_theme_surfaceVariant"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="2dp"
-    app:strokeWidth="0dp">
+    android:layout_margin="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
 
-    <!-- The width is now wrap_content to allow the card to expand -->
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minWidth="100dp"
-        android:gravity="center"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="12dp"
+        android:gravity="center">
 
         <ImageView
             android:id="@+id/branchIcon"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:src="@drawable/cobranch"
-            app:tint="@color/md_theme_primary"
-            tools:ignore="ContentDescription" />
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:scaleType="fitCenter"
+            android:src="@android:drawable/ic_menu_gallery" />
 
         <TextView
             android:id="@+id/branchName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Branch"
-            android:textColor="@color/md_theme_onSurfaceVariant"
-            android:textStyle="bold" />
+            android:text="Branch Name"
+            android:textAlignment="center"
+            android:textColor="#0F3D2E"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:ellipsize="end"
+            android:maxLines="2" />
     </LinearLayout>
-
 </com.google.android.material.card.MaterialCardView>
-

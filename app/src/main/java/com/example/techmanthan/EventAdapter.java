@@ -1,6 +1,5 @@
 package com.example.techmanthan;
 
-import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,15 +8,30 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.material.chip.Chip;
 import java.util.List;
 
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 
-    private List<Events> eventList;
+    private List<EventModel> eventList;
+    private boolean isAdmin;
+    private OnEventDeleteListener deleteListener;
 
-    public EventAdapter(List<Events> eventList) {
+    // Interface for Admin actions
+    public interface OnEventDeleteListener {
+        void onDeleteClick(int position);
+    }
+
+    // Student version constructor
+    public EventAdapter(List<EventModel> eventList) {
         this.eventList = eventList;
+        this.isAdmin = false;
+    }
+
+    // Admin version constructor
+    public EventAdapter(List<EventModel> eventList, boolean isAdmin, OnEventDeleteListener listener) {
+        this.eventList = eventList;
+        this.isAdmin = isAdmin;
+        this.deleteListener = listener;
     }
 
     @NonNull
@@ -29,52 +43,71 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
 
     @Override
     public void onBindViewHolder(@NonNull EventViewHolder holder, int position) {
-        Events event = eventList.get(position);
-        holder.bind(event);
+        EventModel event = eventList.get(position);
+
+        // --- Data Binding with Strict Null Checks ---
+        // Agar event.getTitle() null hoga toh "No Title" dikhayega
+        String title = (event.getTitle() != null && !event.getTitle().isEmpty()) ? event.getTitle() : "No Title";
+        String date = (event.getDate() != null && !event.getDate().isEmpty()) ? event.getDate() : "No Date";
+        String price = (event.getPrice() != null && !event.getPrice().isEmpty()) ? event.getPrice() : "0";
+
+        holder.title.setText(title);
+        holder.date.setText(date);
+        holder.feeTxt.setText("Fee: ₹" + price);
+
+        if (isAdmin) {
+            // --- Admin Mode ---
+            holder.deleteBtn.setVisibility(View.VISIBLE);
+            holder.editBtn.setVisibility(View.VISIBLE);
+
+            holder.deleteBtn.setOnClickListener(v -> {
+                if (deleteListener != null) {
+                    deleteListener.onDeleteClick(holder.getAdapterPosition());
+                }
+            });
+
+            holder.editBtn.setOnClickListener(v -> {
+                Intent intent = new Intent(v.getContext(), AddEventActivity.class);
+                intent.putExtra("IS_EDIT", true);
+                intent.putExtra("DOC_ID", event.getDocId());
+                intent.putExtra("TITLE", title);
+                intent.putExtra("DATE", date);
+                intent.putExtra("PRICE", price);
+                intent.putExtra("DESC", event.getDescription());
+                intent.putExtra("BRANCH", event.getBranch());
+                v.getContext().startActivity(intent);
+            });
+
+        } else {
+            // --- Student Mode ---
+            holder.deleteBtn.setVisibility(View.GONE);
+            holder.editBtn.setVisibility(View.GONE);
+
+            holder.itemView.setOnClickListener(v -> {
+                Intent intent = new Intent(v.getContext(), RegistrationActivity.class);
+                intent.putExtra("EVENT_NAME", title);
+                intent.putExtra("EVENT_FEE", price);
+                v.getContext().startActivity(intent);
+            });
+        }
     }
 
     @Override
     public int getItemCount() {
-        return eventList.size();
+        return (eventList != null) ? eventList.size() : 0;
     }
 
-    // The ViewHolder class now handles the click to open the details activity
-    class EventViewHolder extends RecyclerView.ViewHolder {
-        private ImageView eventImageView;
-        private TextView eventTitleTextView;
-        private TextView eventDateTextView;
-        private Chip branchChip;
+    public static class EventViewHolder extends RecyclerView.ViewHolder {
+        TextView title, date, feeTxt;
+        ImageView deleteBtn, editBtn;
 
         public EventViewHolder(@NonNull View itemView) {
             super(itemView);
-            eventImageView = itemView.findViewById(R.id.eventImageView);
-            eventTitleTextView = itemView.findViewById(R.id.eventTitleTextView);
-            eventDateTextView = itemView.findViewById(R.id.eventDateTextView);
-
-            // Set a click listener for the entire card
-            itemView.setOnClickListener(v -> {
-                int position = getAdapterPosition();
-                // Ensure the position is valid
-                if (position != RecyclerView.NO_POSITION) {
-                    Events clickedEvent = eventList.get(position);
-                    Context context = itemView.getContext();
-
-                    // Create an Intent to start EventDetailsActivity
-                    Intent intent = new Intent(context, EventDetails.class);
-                    // Pass the clicked event object to the details activity
-                    intent.putExtra(EventDetails.EXTRA_EVENT, clickedEvent);
-
-                    context.startActivity(intent);
-                }
-            });
-        }
-
-        public void bind(Events event) {
-            eventTitleTextView.setText(event.getTitle());
-            eventDateTextView.setText(event.getDate());
-            branchChip.setText(event.getBranch());
-            eventImageView.setImageResource(event.getImageResourceId());
+            title = itemView.findViewById(R.id.eventTitle);
+            date = itemView.findViewById(R.id.eventDate);
+            feeTxt = itemView.findViewById(R.id.eventFee);
+            deleteBtn = itemView.findViewById(R.id.deleteEventBtn);
+            editBtn = itemView.findViewById(R.id.editEventBtn);
         }
     }
 }
-

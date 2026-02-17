@@ -2,19 +2,17 @@ package com.example.techmanthan;
 
 import android.content.Intent;
 import android.os.Bundle;
-
+import android.text.InputType;
+import android.widget.EditText;
+import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-
 import com.google.android.material.card.MaterialCardView;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
 
 public class RoleSelectionActivity extends AppCompatActivity {
 
-    private MaterialCardView studentCard;
-    private MaterialCardView coordinatorCard;
     private FirebaseAuth mAuth;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,35 +21,48 @@ public class RoleSelectionActivity extends AppCompatActivity {
 
         mAuth = FirebaseAuth.getInstance();
 
-        studentCard = findViewById(R.id.studentCard);
-        coordinatorCard = findViewById(R.id.coordinatorCard);
+        MaterialCardView studentCard = findViewById(R.id.studentCard);
+        MaterialCardView coordinatorCard = findViewById(R.id.coordinatorCard);
 
+        // --- STUDENT LOGIC ---
         studentCard.setOnClickListener(v -> {
-            navigateToLogin("Student");
+            // Check karein ki user pehle se logged in hai ya nahi
+            if (mAuth.getCurrentUser() != null) {
+                // Agar logged in hai, toh seedha Home (MainActivity) par bhejo
+                startActivity(new Intent(RoleSelectionActivity.this, MainActivity.class));
+            } else {
+                // Agar logged in nahi hai, toh pehle LoginScreen dikhao
+                startActivity(new Intent(RoleSelectionActivity.this, LoginScreen.class));
+            }
         });
 
+        // --- COORDINATOR / ADMIN LOGIC ---
         coordinatorCard.setOnClickListener(v -> {
-            navigateToLogin("Admin");
+            showAdminLoginDialog();
         });
     }
 
-    @Override
-    protected void onStart() {
-        super.onStart();
-        // Check if user is signed in (non-null) and update UI accordingly.
-        FirebaseUser currentUser = mAuth.getCurrentUser();
-        if(currentUser != null){
-            // If user is already logged in, skip role selection and go to MainActivity
-            Intent intent = new Intent(RoleSelectionActivity.this, MainActivity.class);
-            startActivity(intent);
-            finish();
-        }
-    }
+    private void showAdminLoginDialog() {
+        final EditText passwordInput = new EditText(this);
+        passwordInput.setHint("Enter Admin Password");
+        passwordInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
 
-    private void navigateToLogin(String role) {
-        Intent intent = new Intent(RoleSelectionActivity.this, LoginScreen.class);
-        intent.putExtra("USER_ROLE", role); // Pass the role to the login activity
-        startActivity(intent);
+        // Dialog ko padding dene ke liye (UI behtar lagta hai)
+        passwordInput.setPadding(50, 40, 50, 40);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Admin Access")
+                .setMessage("Please enter the secret password to continue:")
+                .setView(passwordInput)
+                .setPositiveButton("Login", (dialog, which) -> {
+                    String pass = passwordInput.getText().toString();
+                    if (pass.equals("admin123")) {
+                        startActivity(new Intent(RoleSelectionActivity.this, AdminDashboardActivity.class));
+                    } else {
+                        Toast.makeText(this, "Wrong Password!", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }
-

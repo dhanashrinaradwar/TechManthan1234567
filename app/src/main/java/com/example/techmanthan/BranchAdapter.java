@@ -3,15 +3,17 @@ package com.example.techmanthan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import com.bumptech.glide.Glide;
 import java.util.List;
 
 public class BranchAdapter extends RecyclerView.Adapter<BranchAdapter.BranchViewHolder> {
 
-    private final List<Branch> branchList;
-    private final OnBranchClickListener listener;
+    private List<Branch> branchList;
+    private OnBranchClickListener listener;
 
     public interface OnBranchClickListener {
         void onBranchClick(Branch branch);
@@ -29,29 +31,31 @@ public class BranchAdapter extends RecyclerView.Adapter<BranchAdapter.BranchView
         return new BranchViewHolder(view);
     }
 
+    // BranchAdapter.java ki onBindViewHolder method mein ye badlav karein:
     @Override
     public void onBindViewHolder(@NonNull BranchViewHolder holder, int position) {
         Branch branch = branchList.get(position);
-        holder.bind(branch, listener);
+        holder.branchName.setText(branch.getName());
+
+        // Ab seedha drawable ID use hogi
+        holder.branchIcon.setImageResource(branch.getIcon());
+
+        holder.itemView.setOnClickListener(v -> listener.onBranchClick(branch));
     }
 
     @Override
     public int getItemCount() {
-        return branchList.size();
+        return branchList == null ? 0 : branchList.size();
     }
 
-    static class BranchViewHolder extends RecyclerView.ViewHolder {
+    public static class BranchViewHolder extends RecyclerView.ViewHolder {
+        ImageView branchIcon;
         TextView branchName;
 
         public BranchViewHolder(@NonNull View itemView) {
             super(itemView);
+            branchIcon = itemView.findViewById(R.id.branchIcon);
             branchName = itemView.findViewById(R.id.branchName);
-        }
-
-        public void bind(final Branch branch, final OnBranchClickListener listener) {
-            branchName.setText(branch.getName());
-            itemView.setOnClickListener(v -> listener.onBranchClick(branch));
         }
     }
 }
-

@@ -1,42 +1,29 @@
 package com.example.techmanthan;
-
 import java.io.Serializable;
 
-// Implement Serializable to allow passing Event objects between activities.
 public class Events implements Serializable {
-    private String title;
-    private String date;
-    private String branch;
-    private String description; // Added for more detail
+    private String title, date, branch, description, price, documentId;
     private int imageResourceId;
 
-    public Events(String title, String date, String branch, String description, int imageResourceId) {
+    public Events() {} // Required for Firebase
+
+    public Events(String title, String date, String branch, String description, String price, int imageResourceId, String documentId) {
         this.title = title;
         this.date = date;
         this.branch = branch;
         this.description = description;
+        this.price = price;
         this.imageResourceId = imageResourceId;
+        this.documentId = documentId;
     }
 
-    // --- Getters ---
-    public String getTitle() {
-        return title;
-    }
-
-    public String getDate() {
-        return date;
-    }
-
-    public String getBranch() {
-        return branch;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public int getImageResourceId() {
-        return imageResourceId;
-    }
+    // Getters and Setters
+    public String getTitle() { return title; }
+    public String getBranch() { return branch; }
+    public String getDocumentId() { return documentId; }
+    public String getDate() { return date; }
+    public String getDescription() { return description; }
+    public String getPrice() { return price; }
+    public int getImageResourceId() { return imageResourceId; }
+    public void setDocumentId(String documentId) { this.documentId = documentId; }
 }
-
